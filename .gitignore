@@ -62,6 +62,18 @@ Aspose.Words.*.png
 WhatsApp Image*
 Avance de Proyecto Final 1/
 
+# --- Archivos de informe y scripts de generacion (no parte del proyecto) ---
+*.docx
+*.py
+Informe_Proyecto_PichangaApp_APA7_mejorado_FINAL/
+Informe_Proyecto_PichangaApp_APA7_mejorado_FINAL.docx
+crear_imagenes_git.py
+extract_text.py
+generar_informe.py
+leer_docx.py
+mejorar_informe_final.py
+PichangaApp_mejorado.md
+
 # --- Sistema operativo ---
 Thumbs.db
 ehthumbs.db
