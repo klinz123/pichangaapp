@@ -94,9 +94,14 @@ Informe_Proyecto_PichangaApp_APA7_mejorado*/
 *.py
 !src/**/*.py
 
-### Archivos temporales de generacion de documentos ###
-extract_text.py
-generar_informe.py
-mejorar_informe_final.py
-leer_docx.py
-crear_imagenes_git.py
+### Archivos temporales de generacion de documentos (directorio padre) ###
+../*.docx
+../*.pdf
+../Informe_Proyecto_PichangaApp_APA7_mejorado*/
+../Informe_Proyecto_PichangaApp_APA7_mejorado_FINAL/
+../crear_imagenes_git.py
+../extract_text.py
+../generar_informe.py
+../leer_docx.py
+../mejorar_informe_final.py
+../PichangaApp_mejorado.md
