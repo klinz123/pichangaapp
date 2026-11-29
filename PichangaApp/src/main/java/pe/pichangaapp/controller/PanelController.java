@@ -1,6 +1,10 @@
 package pe.pichangaapp.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -58,6 +62,23 @@ public class PanelController {
     private final ReservaService reservaService;
     private final UsuarioService usuarioService;
     private final PagoService pagoService;
+    private final pe.pichangaapp.service.ReporteService reporteService;
+
+    @GetMapping("/exportar-excel")
+    public ResponseEntity<byte[]> exportarExcel(
+            @AuthenticationPrincipal UsuarioPrincipal principal,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta) {
+        LocalDate hoy = LocalDate.now();
+        LocalDate desdeEfectiva = (desde != null) ? desde : hoy.withDayOfMonth(1);
+        LocalDate hastaEfectiva = (hasta != null) ? hasta : hoy.withDayOfMonth(hoy.lengthOfMonth());
+        byte[] bytes = reporteService.exportarExcel(principal.getId(), desdeEfectiva, hastaEfectiva);
+        String filename = "reporte_mensual_propietario_" + LocalDate.now() + ".xlsx";
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
+                .body(bytes);
+    }
 
     @GetMapping
     public String dashboard(@AuthenticationPrincipal UsuarioPrincipal principal, Model model) {

@@ -1,6 +1,11 @@
 package pe.pichangaapp.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -50,6 +55,43 @@ public class AdminController {
     private final CanchaService canchaService;
     private final ReservaService reservaService;
     private final PagoService pagoService;
+    private final pe.pichangaapp.service.ReporteService reporteService;
+    private final pe.pichangaapp.service.AuditoriaService auditoriaService;
+
+    @GetMapping("/exportar-excel")
+    public ResponseEntity<byte[]> exportarExcel(
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta) {
+        LocalDate hoy = LocalDate.now();
+        LocalDate desdeEfectiva = (desde != null) ? desde : hoy.minusDays(30);
+        LocalDate hastaEfectiva = (hasta != null) ? hasta : hoy;
+        byte[] bytes = reporteService.exportarExcelAdmin(desdeEfectiva, hastaEfectiva);
+        String filename = "auditoria_global_pichangaapp_" + LocalDate.now() + ".xlsx";
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
+                .body(bytes);
+    }
+
+    @GetMapping("/usuarios/exportar-excel")
+    public ResponseEntity<byte[]> exportarUsuariosExcel() {
+        byte[] bytes = reporteService.exportarUsuariosExcel();
+        String filename = "usuarios_pichangaapp_" + LocalDate.now() + ".xlsx";
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
+                .body(bytes);
+    }
+
+    @GetMapping("/canchas/exportar-excel")
+    public ResponseEntity<byte[]> exportarCanchasExcel() {
+        byte[] bytes = reporteService.exportarCanchasExcel();
+        String filename = "canchas_pichangaapp_" + LocalDate.now() + ".xlsx";
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
+                .body(bytes);
+    }
 
     @GetMapping
     public String dashboard(Model model) {
@@ -147,6 +189,12 @@ public class AdminController {
                                       @RequestParam boolean activa,
                                       RedirectAttributes redirectAttributes) {
         canchaService.cambiarEstadoAdmin(id, activa);
+        auditoriaService.registrar(
+                "CAMBIO_ESTADO_CANCHA",
+                "CANCHAS",
+                (activa ? "Activó" : "Desactivó") + " cancha ID " + id,
+                activa ? "INFO" : "WARN"
+        );
         redirectAttributes.addFlashAttribute("mensajeExito",
                 activa ? "Cancha activada." : "Cancha desactivada.");
         return "redirect:/admin/canchas";
@@ -163,11 +211,56 @@ public class AdminController {
         }
         try {
             usuarioService.alternarActivo(id);
+            auditoriaService.registrar(
+                    "CAMBIO_ESTADO_USUARIO",
+                    "USUARIOS",
+                    (activo ? "Activó" : "Desactivó") + " usuario ID " + id,
+                    activo ? "INFO" : "WARN"
+            );
             redirectAttributes.addFlashAttribute("mensajeExito",
                     activo ? "Usuario activado." : "Usuario desactivado.");
         } catch (ReglaNegocioException ex) {
             redirectAttributes.addFlashAttribute("mensajeError", ex.getMessage());
         }
         return "redirect:/admin/usuarios";
+    }
+
+    @GetMapping("/auditoria")
+    public String auditoria(
+            @RequestParam(required = false) String modulo,
+            @RequestParam(required = false) String nivel,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,
+            @RequestParam(required = false) String q,
+            @RequestParam(defaultValue = "0") int pagina,
+            Model model) {
+        int tamanoPagina = 25;
+        var logs = auditoriaService.listar(modulo, nivel, desde, hasta, q, PageRequest.of(Math.max(0, pagina), tamanoPagina));
+
+        model.addAttribute("logs", logs);
+        model.addAttribute("modulo", modulo);
+        model.addAttribute("nivel", nivel);
+        model.addAttribute("desde", desde);
+        model.addAttribute("hasta", hasta);
+        model.addAttribute("q", q);
+        model.addAttribute("paginaActual", pagina);
+        model.addAttribute("totalPaginas", logs.getTotalPages());
+        model.addAttribute("totalRegistros", logs.getTotalElements());
+        return "admin/auditoria";
+    }
+
+    @GetMapping("/auditoria/exportar-excel")
+    public ResponseEntity<byte[]> exportarAuditoriaExcel(
+            @RequestParam(required = false) String modulo,
+            @RequestParam(required = false) String nivel,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,
+            @RequestParam(required = false) String q) {
+        byte[] bytes = auditoriaService.exportarExcel(modulo, nivel, desde, hasta, q);
+        String filename = "auditoria_pichangaapp_" + LocalDate.now() + ".xlsx";
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
+                .body(bytes);
     }
 }

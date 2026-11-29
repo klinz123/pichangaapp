@@ -14,7 +14,13 @@
                     <span class="eyebrow">Reservas de mis canchas</span>
                     <h2>Reservas</h2>
                 </div>
-                <a class="boton boton--fantasma" th:href="@{/panel}">Volver al panel</a>
+                <div class="fila" style="gap: .5rem; flex-wrap: wrap;">
+                    <a class="boton boton--contorno"
+                       th:href="@{/panel/reservas/exportar-excel(desde=${#temporals.format(desde, 'yyyy-MM-dd')}, hasta=${#temporals.format(hasta, 'yyyy-MM-dd')})}">
+                        <i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Exportar reservas
+                    </a>
+                    <a class="boton boton--fantasma" th:href="@{/panel}">Volver al panel</a>
+                </div>
             </div>
 
             <form class="filtros tarjeta" th:action="@{/panel/reservas}" method="get">

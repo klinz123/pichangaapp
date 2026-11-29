@@ -39,6 +39,7 @@ secrets/
 
 # --- Herramientas locales ---
 .playwright-mcp/
+ggg/
 surefire-reports/
 *.exec
 node_modules/

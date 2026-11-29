@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: pagina(~{::title}, ~{::main})}">
+<head>
+    <title>Auditoría y Logs · PichangaApp</title>
+</head>
+<body>
+
+<main id="contenido">
+    <section class="seccion">
+        <div class="contenedor">
+            <div class="fila fila--entre encabezado-seccion">
+                <div>
+                    <span class="eyebrow">Observabilidad y Seguridad</span>
+                    <h2>Registro de Auditoría</h2>
+                    <p class="texto-suave" style="margin: .3rem 0 0;"
+                       th:text="|Mostrando ${logs.numberOfElements} de ${totalRegistros} eventos registrados|">
+                        Eventos del sistema
+                    </p>
+                </div>
+                <div class="fila" style="gap: .5rem; flex-wrap: wrap;">
+                    <a class="boton boton--contorno"
+                       th:href="@{/admin/auditoria/exportar-excel(modulo=${modulo}, nivel=${nivel}, desde=${#temporals.format(desde, 'yyyy-MM-dd')}, hasta=${#temporals.format(hasta, 'yyyy-MM-dd')}, q=${q})}">
+                        <i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Exportar registros
+                    </a>
+                    <a class="boton boton--fantasma" th:href="@{/admin}">Volver al panel admin</a>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <form class="filtros tarjeta" th:action="@{/admin/auditoria}" method="get" style="margin-bottom: 1.5rem;">
+                <div class="fila fila--ajustar" style="gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+                    <div class="campo" style="flex: 1; min-width: 200px;">
+                        <label class="campo__etiqueta">Buscar texto</label>
+                        <input type="text" name="q" class="control" placeholder="Usuario, acción o detalle..."
+                               th:value="${q}"/>
+                    </div>
+                    <div class="campo" style="min-width: 140px;">
+                        <label class="campo__etiqueta">Módulo</label>
+                        <select name="modulo" class="control">
+                            <option value="">Todos</option>
+                            <option value="SEGURIDAD" th:selected="${modulo == 'SEGURIDAD'}">Seguridad</option>
+                            <option value="CANCHAS" th:selected="${modulo == 'CANCHAS'}">Canchas</option>
+                            <option value="USUARIOS" th:selected="${modulo == 'USUARIOS'}">Usuarios</option>
+                            <option value="RESERVAS" th:selected="${modulo == 'RESERVAS'}">Reservas</option>
+                        </select>
+                    </div>
+                    <div class="campo" style="min-width: 130px;">
+                        <label class="campo__etiqueta">Nivel</label>
+                        <select name="nivel" class="control">
+                            <option value="">Todos</option>
+                            <option value="INFO" th:selected="${nivel == 'INFO'}">INFO (Normal)</option>
+                            <option value="WARN" th:selected="${nivel == 'WARN'}">WARN (Aviso)</option>
+                            <option value="DANGER" th:selected="${nivel == 'DANGER'}">DANGER (Alerta)</option>
+                        </select>
+                    </div>
+                    <div class="campo" style="min-width: 140px;">
+                        <label class="campo__etiqueta">Desde</label>
+                        <input type="date" name="desde" class="control"
+                               th:value="${#temporals.format(desde, 'yyyy-MM-dd')}"/>
+                    </div>
+                    <div class="campo" style="min-width: 140px;">
+                        <label class="campo__etiqueta">Hasta</label>
+                        <input type="date" name="hasta" class="control"
+                               th:value="${#temporals.format(hasta, 'yyyy-MM-dd')}"/>
+                    </div>
+                    <div class="fila" style="gap: .5rem;">
+                        <button type="submit" class="boton boton--primario">
+                            <i class="bi bi-funnel" aria-hidden="true"></i> Filtrar
+                        </button>
+                        <a class="boton boton--fantasma" th:href="@{/admin/auditoria}">Limpiar</a>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Tabla de Logs -->
+            <div class="tabla-responsive" th:if="${!#lists.isEmpty(logs.content)}">
+                <table class="tabla">
+                    <thead>
+                    <tr>
+                        <th style="text-align: left; width: 160px;">Fecha y hora</th>
+                        <th style="text-align: left; width: 200px;">Usuario</th>
+                        <th style="text-align: left; width: 100px;">Módulo</th>
+                        <th style="text-align: left; width: 170px;">Acción</th>
+                        <th style="text-align: left;">Detalle del evento</th>
+                        <th style="text-align: left; width: 120px;">IP</th>
+                        <th style="text-align: center; width: 90px;">Nivel</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="l : ${logs.content}">
+                        <td class="texto-pequeno" th:text="${#temporals.format(l.fechaHora, 'dd/MM/yyyy HH:mm:ss')}">
+                            28/11/2026 19:40:00
+                        </td>
+                        <td>
+                            <strong th:text="${l.usuarioNombre != null ? l.usuarioNombre : 'Anónimo'}">Juan</strong>
+                            <div class="texto-pequeno texto-tenue" th:text="${l.usuarioEmail != null ? l.usuarioEmail : '-'}">
+                                correo@ejemplo.com
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge badge--secondary" th:text="${l.modulo}">SEGURIDAD</span>
+                        </td>
+                        <td>
+                            <code th:text="${l.accion}">INICIO_SESION</code>
+                        </td>
+                        <td th:text="${l.detalle}">Detalle de la acción realizada</td>
+                        <td>
+                            <span class="texto-pequeno texto-tenue" th:text="${l.ip != null ? l.ip : '-'}">127.0.0.1</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <span class="badge"
+                                  th:classappend="${l.nivel == 'DANGER'} ? 'badge--danger' : (${l.nivel == 'WARN'} ? 'badge--warning' : 'badge--exito')"
+                                  th:text="${l.nivel}">INFO</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginación -->
+            <div class="fila fila--entre" style="margin-top: 1.5rem; align-items: center;" th:if="${totalPaginas > 1}">
+                <p class="texto-pequeno texto-tenue" style="margin: 0;"
+                   th:text="|Página ${paginaActual + 1} de ${totalPaginas}|">
+                    Página 1 de 1
+                </p>
+                <div class="fila" style="gap: .5rem;">
+                    <a class="boton boton--contorno boton--pequeno"
+                       th:if="${paginaActual > 0}"
+                       th:href="@{/admin/auditoria(modulo=${modulo}, nivel=${nivel}, desde=${#temporals.format(desde, 'yyyy-MM-dd')}, hasta=${#temporals.format(hasta, 'yyyy-MM-dd')}, q=${q}, pagina=${paginaActual - 1})}">
+                        &laquo; Anterior
+                    </a>
+                    <a class="boton boton--contorno boton--pequeno"
+                       th:if="${paginaActual + 1 < totalPaginas}"
+                       th:href="@{/admin/auditoria(modulo=${modulo}, nivel=${nivel}, desde=${#temporals.format(desde, 'yyyy-MM-dd')}, hasta=${#temporals.format(hasta, 'yyyy-MM-dd')}, q=${q}, pagina=${paginaActual + 1})}">
+                        Siguiente &raquo;
+                    </a>
+                </div>
+            </div>
+
+            <div class="sin-datos" th:if="${#lists.isEmpty(logs.content)}">
+                <i class="bi bi-shield-x sin-datos__icono" aria-hidden="true"></i>
+                <p style="margin: 0;">No se encontraron registros de auditoría con los filtros seleccionados.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<style>
+    .tabla-responsive { overflow-x: auto; margin-top: 1rem; }
+    table.tabla { width: 100%; border-collapse: collapse; }
+    table.tabla th, table.tabla td {
+        padding: .75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid var(--pa-borde);
+        vertical-align: middle;
+    }
+    table.tabla th { background: var(--pa-superficie-2); font-size: var(--pa-pequeno); text-transform: uppercase; letter-spacing: .05em; color: var(--pa-texto-tenue); }
+    table.tabla tr:hover { background: var(--pa-superficie-2); }
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: .25rem .6rem;
+        border-radius: var(--pa-radio-pill);
+        font-size: .75rem;
+        font-weight: 600;
+    }
+    .badge--secondary { background: #E3E9E2; color: #3D5548; }
+    .badge--warning { background: #FEF3C7; color: #92400E; }
+    .badge--danger { background: #FEE2E2; color: #991B1B; }
+    .badge--exito { background: var(--pa-verde-100, #E7F6EC); color: var(--pa-verde-700, #14683C); }
+</style>
+</body>
+</html>

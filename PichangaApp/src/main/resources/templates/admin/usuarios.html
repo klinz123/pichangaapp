@@ -14,7 +14,12 @@
                     <span class="eyebrow">Gestión de usuarios</span>
                     <h2>Usuarios registrados</h2>
                 </div>
-                <a class="boton boton--fantasma" th:href="@{/admin}">Volver al panel admin</a>
+                <div class="fila" style="gap: .5rem; flex-wrap: wrap;">
+                    <a class="boton boton--contorno" th:href="@{/admin/usuarios/exportar-excel}">
+                        <i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Exportar usuarios
+                    </a>
+                    <a class="boton boton--fantasma" th:href="@{/admin}">Volver al panel admin</a>
+                </div>
             </div>
 
             <div class="tabla-responsive" th:if="${!#lists.isEmpty(usuarios)}">

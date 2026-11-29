@@ -203,3 +203,24 @@ CREATE TABLE notificacion (
 
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'ix_notificacion_usuario' AND object_id = OBJECT_ID('notificacion'))
 CREATE INDEX ix_notificacion_usuario ON notificacion(usuario_id, leida);
+
+IF OBJECT_ID('auditoria_log', 'U') IS NULL
+CREATE TABLE auditoria_log (
+    id             BIGINT IDENTITY(1,1) PRIMARY KEY,
+    fecha_hora     DATETIME2     NOT NULL CONSTRAINT df_auditoria_fecha DEFAULT SYSDATETIME(),
+    usuario_email  NVARCHAR(150) NULL,
+    usuario_nombre NVARCHAR(150) NULL,
+    rol            NVARCHAR(20)  NULL,
+    accion         NVARCHAR(50)  NOT NULL,
+    modulo         NVARCHAR(30)  NOT NULL,
+    detalle        NVARCHAR(500) NOT NULL,
+    ip             NVARCHAR(45)  NULL,
+    nivel          NVARCHAR(10)  NOT NULL CONSTRAINT df_auditoria_nivel DEFAULT 'INFO'
+);
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'ix_auditoria_fecha' AND object_id = OBJECT_ID('auditoria_log'))
+CREATE INDEX ix_auditoria_fecha ON auditoria_log(fecha_hora DESC);
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'ix_auditoria_modulo' AND object_id = OBJECT_ID('auditoria_log'))
+CREATE INDEX ix_auditoria_modulo ON auditoria_log(modulo, nivel);
+
