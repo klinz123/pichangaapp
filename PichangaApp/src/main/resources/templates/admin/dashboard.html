@@ -19,6 +19,12 @@
                     </p>
                 </div>
                 <div class="fila" style="gap: .5rem; flex-wrap: wrap;">
+                    <a class="boton boton--contorno" th:href="@{/admin/auditoria}">
+                        <i class="bi bi-shield-check" aria-hidden="true"></i> Registro de auditoría
+                    </a>
+                    <a class="boton boton--contorno" th:href="@{/admin/exportar-excel}">
+                        <i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Reporte global
+                    </a>
                     <a class="boton boton--primario" th:href="@{/admin/usuarios}">Gestionar usuarios</a>
                     <a class="boton boton--contorno" th:href="@{/admin/canchas}">Gestionar canchas</a>
                 </div>

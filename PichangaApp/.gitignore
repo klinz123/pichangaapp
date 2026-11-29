@@ -82,3 +82,26 @@ replay_pid*
 *_BACKUP.*
 backup_*.drawio
 Aspose.Words.*.png
+
+### Informes y entregables del proyecto (no parte del codigo fuente) ###
+*.docx
+*.pdf
+Informe_Proyecto_PichangaApp_APA7_mejorado*/
+**/Informe_*
+**/informe_*
+
+### Scripts de herramientas y generacion (no parte del proyecto Java) ###
+*.py
+!src/**/*.py
+
+### Archivos temporales de generacion de documentos (directorio padre) ###
+../*.docx
+../*.pdf
+../Informe_Proyecto_PichangaApp_APA7_mejorado*/
+../Informe_Proyecto_PichangaApp_APA7_mejorado_FINAL/
+../crear_imagenes_git.py
+../extract_text.py
+../generar_informe.py
+../leer_docx.py
+../mejorar_informe_final.py
+../PichangaApp_mejorado.md

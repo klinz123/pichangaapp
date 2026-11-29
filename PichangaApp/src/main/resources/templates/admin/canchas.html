@@ -14,7 +14,12 @@
                     <span class="eyebrow">Gestión de canchas</span>
                     <h2>Todas las canchas</h2>
                 </div>
-                <a class="boton boton--fantasma" th:href="@{/admin}">Volver al panel admin</a>
+                <div class="fila" style="gap: .5rem; flex-wrap: wrap;">
+                    <a class="boton boton--contorno" th:href="@{/admin/canchas/exportar-excel}">
+                        <i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Exportar canchas
+                    </a>
+                    <a class="boton boton--fantasma" th:href="@{/admin}">Volver al panel admin</a>
+                </div>
             </div>
 
             <div class="tabla-responsive" th:if="${!#lists.isEmpty(canchas)}">

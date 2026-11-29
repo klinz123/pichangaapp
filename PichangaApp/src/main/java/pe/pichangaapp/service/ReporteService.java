@@ -17,4 +17,10 @@ public interface ReporteService {
     byte[] exportarExcel(Long propietarioId, LocalDate desde, LocalDate hasta);
 
     byte[] exportarCsv(Long propietarioId, LocalDate desde, LocalDate hasta);
+
+    byte[] exportarExcelAdmin(LocalDate desde, LocalDate hasta);
+
+    byte[] exportarUsuariosExcel();
+
+    byte[] exportarCanchasExcel();
 }

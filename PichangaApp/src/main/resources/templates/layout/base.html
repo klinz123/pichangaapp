@@ -117,6 +117,9 @@
                         <a th:href="@{/admin}" role="menuitem" th:if="${usuarioActual.esAdmin()}">
                             <i class="bi bi-shield-lock" aria-hidden="true"></i> Administración
                         </a>
+                        <a th:href="@{/admin/auditoria}" role="menuitem" th:if="${usuarioActual.esAdmin()}">
+                            <i class="bi bi-journal-text" aria-hidden="true"></i> Auditoría y logs
+                        </a>
 
                         <hr>
                         <form th:action="@{/logout}" method="post">
@@ -166,11 +169,6 @@
                     Reserva canchas deportivas por hora y organiza pichangas
                     con cupos abiertos en Lima.
                 </p>
-                <p class="texto-pequeno" style="color: rgba(255,255,255,.42);">
-                    Fotografías ilustrativas con licencia libre.
-                    <a th:href="@{/img/ATTRIBUTION.md}" target="_blank" rel="noopener"
-                       style="color: rgba(255,255,255,.62); text-decoration: underline;">Ver créditos</a>.
-                </p>
             </div>
 
             <div>
@@ -205,7 +203,7 @@
         </div>
 
         <div class="contenedor pie__copia">
-            <p>&copy; 2026 PichangaApp. Proyecto académico de Ingeniería de Software.</p>
+            <p>&copy; 2026 PichangaApp.</p>
             <p>Precios en soles (S/) · Zona horaria America/Lima</p>
         </div>
     </footer>
