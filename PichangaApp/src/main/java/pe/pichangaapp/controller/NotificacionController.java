@@ -14,11 +14,10 @@ import pe.pichangaapp.service.NotificacionService;
 
 import java.util.List;
 
-/**
- * Capa web de notificaciones del usuario.
- * - GET  /notificaciones   → listado de notificaciones del usuario autenticado.
- * - POST /notificaciones/{id}/leer → marcar como leída.
- */
+/* Capa web de notificaciones del usuario.
+   - GET /notificaciones → listado del usuario autenticado.
+   - POST /notificaciones/{id}/leer → marcar como leída.
+   */
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/notificaciones")

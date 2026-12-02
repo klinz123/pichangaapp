@@ -25,7 +25,7 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        // RNF01: BCrypt con factor de trabajo 12.
+        // BCrypt con factor de trabajo 12 para buenos hashs de contraseña.
         return new BCryptPasswordEncoder(12);
     }
 

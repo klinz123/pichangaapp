@@ -4,11 +4,7 @@ import pe.pichangaapp.domain.Cancha;
 
 import java.math.BigDecimal;
 
-/**
- * Vista aplanada de una cancha para listados y tarjetas: incluye el promedio
- * de calificaciones y el numero de resenas ya resueltos por el servicio, de
- * modo que las plantillas no disparen consultas adicionales.
- */
+/* Resumen de cancha para tarjetas del catálogo (evita consultas extra en la vista). */
 public record CanchaTarjeta(
         Long id,
         String nombre,
@@ -41,7 +37,7 @@ public record CanchaTarjeta(
         return String.format(java.util.Locale.ROOT, "%.1f", promedio);
     }
 
-    /** Estrellas enteras redondeadas, para el componente de calificacion. */
+    // Estrellas redondeadas para mostrar en el componente
     public int getEstrellas() {
         return (int) Math.round(promedio);
     }

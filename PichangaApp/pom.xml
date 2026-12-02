@@ -14,6 +14,7 @@
     <groupId>pe.pichangaapp</groupId>
     <artifactId>pichangaapp</artifactId>
     <version>1.0.0</version>
+    <packaging>war</packaging>
     <name>PichangaApp</name>
     <description>Marketplace de reserva de canchas deportivas y organizacion de pichangas</description>
 
@@ -30,6 +31,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

@@ -15,12 +15,11 @@ import pe.pichangaapp.service.exception.ReglaNegocioException;
 import pe.pichangaapp.dto.CambioPasswordForm;
 import pe.pichangaapp.dto.PerfilForm;
 
-/**
- * Capa web de perfil de usuario.
- * - GET  /perfil                       → ver perfil.
- * - POST  /perfil                      → editar perfil.
- * - POST /perfil/cambiar-password      → cambiar contraseña.
- */
+/* Capa web de perfil de usuario.
+   - GET /perfil → ver perfil.
+   - POST /perfil → editar perfil.
+   - POST /perfil/cambiar-password → cambiar contraseña.
+   */
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/perfil")

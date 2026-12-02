@@ -106,7 +106,7 @@ public class ReservaServiceImpl implements ReservaService {
         try {
             reserva = reservaDAO.saveAndFlush(reserva);
         } catch (DataIntegrityViolationException ex) {
-            // R02: la restriccion unica de la base de datos evita la doble reserva concurrente.
+            // El índice único de la BD frena reservas concurrentes en el mismo horario
             log.warn("Colision de horario cancha={} fecha={} hora={}", canchaId, fecha, horaInicio);
             throw new ReglaNegocioException("Otro jugador acaba de reservar ese horario. Elige otra franja.");
         }
@@ -178,7 +178,7 @@ public class ReservaServiceImpl implements ReservaService {
         if (pago != null && pago.getEstado() == EstadoPago.PAGADO) {
             long horas = Duration.between(LocalDateTime.now(), reserva.getFechaHoraInicio()).toHours();
             if (horas >= horasMinimasCancelacion) {
-                // R06: con 2 horas o mas de anticipacion se devuelve el 80 %.
+                // Reembolso parcial si cancela dentro del plazo permitido
                 reembolso = pago.getMonto()
                         .multiply(BigDecimal.valueOf(porcentajeReembolso))
                         .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
@@ -222,7 +222,7 @@ public class ReservaServiceImpl implements ReservaService {
 
         Pago pago = pagoDAO.findByReservaId(reservaId).orElse(null);
         if (pago != null && pago.getEstado() == EstadoPago.PAGADO) {
-            // R08: si el propietario cancela, el reembolso es del 100 %.
+            // Si cancela el dueño, se devuelve el 100%
             pago.setMontoReembolsado(pago.getMonto());
             pago.setEstado(EstadoPago.REEMBOLSADO);
             pagoDAO.save(pago);

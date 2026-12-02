@@ -17,10 +17,8 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 
-/**
- * Datos de demostracion para el entorno local. Solo se ejecuta si la base
- * esta vacia, por lo que es seguro reiniciar la aplicacion.
- */
+/* Datos de demo para entorno local. Solo se ejecuta si la base está vacía,
+   así que es seguro reiniciar la app. */
 @Component
 @RequiredArgsConstructor
 public class DataSeeder implements CommandLineRunner {

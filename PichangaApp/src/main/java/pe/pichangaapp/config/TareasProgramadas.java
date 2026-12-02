@@ -18,10 +18,8 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-/**
- * Tareas de mantenimiento del dominio: expiracion de reservas sin pago,
- * cierre de reservas jugadas y recordatorios de partidos (RF09).
- */
+/* Tareas de mantenimiento: expiran reservas pendientes, cierran las jugadas
+   y envían recordatorios de pichangas. */
 @Component
 @RequiredArgsConstructor
 public class TareasProgramadas {

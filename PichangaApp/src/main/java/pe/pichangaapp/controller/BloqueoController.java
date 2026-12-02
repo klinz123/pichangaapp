@@ -15,11 +15,10 @@ import pe.pichangaapp.service.DisponibilidadService;
 import pe.pichangaapp.service.exception.ReglaNegocioException;
 import pe.pichangaapp.dto.BloqueoForm;
 
-/**
- * Bloqueo y desbloqueo de horarios del propietario.
- * - POST /panel/canchas/{id}/bloquear    → bloquear un horario.
- * - POST /panel/canchas/{id}/desbloquear → desbloquear un horario.
- */
+/* Bloqueo y desbloqueo de horarios del propietario.
+   - POST /panel/canchas/{id}/bloquear → bloquear un horario.
+   - POST /panel/canchas/{id}/desbloquear → desbloquear un horario.
+   */
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/panel/canchas")

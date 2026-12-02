@@ -22,7 +22,7 @@
             <div class="tarjeta form-centrado" style="padding: 2rem; box-shadow: var(--pa-sombra-2); max-width: 520px; margin: 0 auto;">
                 <form th:action="@{/registro}" th:object="${registroForm}" method="post">
 
-                    <!-- Errores globales (rechazos de reglas de negocio) -->
+                    <!-- Errores globales -->
                     <div class="alerta alerta--error" role="alert" th:if="${#fields.hasGlobalErrors()}">
                         <i class="bi bi-exclamation-octagon-fill" aria-hidden="true"></i>
                         <div>

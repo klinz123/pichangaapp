@@ -32,7 +32,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DisponibilidadServiceImpl implements DisponibilidadService {
 
-    /** R02: solo las reservas pendientes o confirmadas ocupan la cancha. */
+    // Solo las reservas pendientes o confirmadas ocupan la cancha.
     private static final List<EstadoReserva> ESTADOS_VIGENTES =
             List.of(EstadoReserva.PENDIENTE, EstadoReserva.CONFIRMADA);
 
@@ -58,11 +58,11 @@ public class DisponibilidadServiceImpl implements DisponibilidadService {
 
         List<FranjaHoraria> franjas = new ArrayList<>();
 
-        // Convertir a minutos desde medianoche para manejar cierre a las 00:00 (medianoche)
+        // Trabajamos en minutos para manejar cierres a medianoche
         int aperturaMin = ventana.apertura().getHour() * 60 + ventana.apertura().getMinute();
         int cierreMin = ventana.cierre().getHour() * 60 + ventana.cierre().getMinute();
         if (cierreMin == 0) {
-            cierreMin = 24 * 60; // 00:00 se trata como fin del día (24:00)
+            cierreMin = 24 * 60; // 00:00 cuenta como fin del día
         }
 
         int slotInicio = aperturaMin;

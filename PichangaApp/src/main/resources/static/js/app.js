@@ -1,11 +1,8 @@
-/* =====================================================================
-   PichangaApp - interacciones comunes
-   Sin dependencias: el layout y las vistas funcionan aunque falle el JS.
-   ===================================================================== */
+/* Interacciones comunes de la app. El layout y las vistas funcionan aunque falle el JS. */
 (function () {
     'use strict';
 
-    /* ------------------------- Menu de usuario ------------------------- */
+    /* Menú de usuario */
     var menu = document.querySelector('[data-menu-usuario]');
 
     if (menu) {

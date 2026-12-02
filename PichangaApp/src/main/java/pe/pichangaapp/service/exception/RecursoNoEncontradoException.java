@@ -1,6 +1,6 @@
 package pe.pichangaapp.service.exception;
 
-/** Recurso inexistente o no visible para el usuario autenticado. */
+/* Recurso no encontrado o sin permiso para verlo. */
 public class RecursoNoEncontradoException extends RuntimeException {
 
     public RecursoNoEncontradoException(String mensaje) {

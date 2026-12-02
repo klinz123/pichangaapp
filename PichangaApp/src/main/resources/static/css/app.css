@@ -1,10 +1,6 @@
-/* =====================================================================
-   PICHANGAAPP · «Césped de día»
-   Sistema de diseño completo. Reemplaza el CSS parcial anterior.
-   Orden: fuentes → tokens → base → utilidades → componentes → responsive.
-   ===================================================================== */
+/* Estilos principales de PichangaApp */
 
-/* ============================== FUENTES ============================== */
+/* FUENTES */
 @font-face {
     font-family: 'Archivo';
     font-style: normal;
@@ -51,7 +47,7 @@
         U+A720-A7FF;
 }
 
-/* =============================== TOKENS ============================== */
+/* TOKENS */
 :root {
     /* Tinta */
     --pa-tinta: #0c1f17;
@@ -146,7 +142,7 @@
     --pa-transicion-suave: var(--pa-rapido);
 }
 
-/* ================================ BASE =============================== */
+/* BASE */
 *,
 *::before,
 *::after {
@@ -266,7 +262,7 @@ code {
     color: var(--pa-blanco);
 }
 
-/* ============================= UTILIDADES ============================ */
+/* UTILIDADES */
 .contenedor {
     width: 100%;
     max-width: 1200px;
@@ -312,7 +308,7 @@ code {
     border: 0;
 }
 
-/* =============================== BOTONES ============================= */
+/* BOTONES */
 .boton {
     display: inline-flex;
     align-items: center;
@@ -410,7 +406,7 @@ code {
 
 .boton i { font-size: 1.05em; }
 
-/* ================================ BARRA ============================== */
+/* BARRA */
 .barra {
     position: sticky;
     top: 0;
@@ -703,7 +699,7 @@ code {
     letter-spacing: 0;
 }
 
-/* ================================ HERO =============================== */
+/* HERO */
 .hero {
     position: relative;
     isolation: isolate;
@@ -945,7 +941,7 @@ code {
 
 .buscador__accion { min-height: 46px; }
 
-/* ============================== SECCIONES ============================ */
+/* SECCIONES */
 .seccion {
     padding: clamp(3.5rem, 6vw, 5.5rem) 0;
 }
@@ -1014,7 +1010,7 @@ code {
 
 .eyebrow--claro::before { background: var(--pa-lima); }
 
-/* =============================== REJILLAS ============================ */
+/* REJILLAS */
 .rejilla {
     display: grid;
     gap: clamp(1rem, 2vw, 1.5rem);
@@ -1025,7 +1021,7 @@ code {
 .rejilla--4 { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .rejilla--6 { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 
-/* =============================== TARJETAS ============================ */
+/* TARJETAS */
 .tarjeta {
     background: var(--pa-superficie);
     border: 1px solid var(--pa-linea);
@@ -1401,7 +1397,7 @@ code {
 
 .cancha-hero__datos i { color: var(--pa-lima); }
 
-/* ============================ PRECIO/ESTRELLAS ======================= */
+/* PRECIO/ESTRELLAS */
 .precio {
     font-family: var(--pa-display);
     font-size: 1.3rem;
@@ -1469,7 +1465,7 @@ code {
     border-radius: 4px;
 }
 
-/* ============================== BADGES =============================== */
+/* BADGES */
 .badge,
 .estado {
     display: inline-flex;
@@ -1522,7 +1518,7 @@ code {
     transition: width 500ms var(--pa-curva);
 }
 
-/* ============================== FORMULARIOS ========================== */
+/* FORMULARIOS */
 .campo {
     display: grid;
     gap: 0.4rem;
@@ -1617,7 +1613,7 @@ textarea.control { min-height: 120px; resize: vertical; }
 
 .filtros .campo { margin-bottom: 0; min-width: 160px; }
 
-/* ================================ AUTH =============================== */
+/* AUTH */
 .auth {
     padding: clamp(2rem, 5vw, 4.5rem) 0;
     background:
@@ -1741,7 +1737,7 @@ textarea.control { min-height: 120px; resize: vertical; }
     line-height: 1.45;
 }
 
-/* =============================== FRANJAS ============================= */
+/* FRANJAS */
 .parrilla {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -1808,7 +1804,7 @@ textarea.control { min-height: 120px; resize: vertical; }
     color: var(--pa-tinta-tenue);
 }
 
-/* ================================ TABLAS ============================= */
+/* TABLAS */
 .tabla-responsive {
     width: 100%;
     overflow-x: auto;
@@ -1849,7 +1845,7 @@ table.tabla tbody tr:hover { background: var(--pa-verde-50); }
 
 table.tabla td strong { color: var(--pa-tinta); }
 
-/* =============================== ALERTAS ============================= */
+/* ALERTAS */
 .alerta {
     display: flex;
     align-items: flex-start;
@@ -1895,7 +1891,7 @@ table.tabla td strong { color: var(--pa-tinta); }
     color: #8a5308;
 }
 
-/* ============================ ESTADOS VACÍOS ========================= */
+/* ESTADOS VACÍOS */
 .sin-datos {
     display: grid;
     justify-items: center;
@@ -1923,7 +1919,7 @@ table.tabla td strong { color: var(--pa-tinta); }
 
 .svg-icon--grande { width: 64px; height: 64px; }
 
-/* ============================ CÓMO FUNCIONA ========================== */
+/* CÓMO FUNCIONA */
 .pasos {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1971,7 +1967,7 @@ table.tabla td strong { color: var(--pa-tinta); }
 
 .paso:last-child .paso__conector { display: none; }
 
-/* ============================== CTA FOTO ============================= */
+/* CTA FOTO */
 .cta-foto {
     position: relative;
     isolation: isolate;
@@ -2012,7 +2008,7 @@ table.tabla td strong { color: var(--pa-tinta); }
 
 .cta-foto .boton--primario:hover { background: var(--pa-lima-oscuro); color: var(--pa-verde-900); }
 
-/* ============================ MÉTODOS DE PAGO ======================== */
+/* MÉTODOS DE PAGO */
 .metodo-pago {
     display: flex;
     align-items: center;
@@ -2050,7 +2046,7 @@ table.tabla td strong { color: var(--pa-tinta); }
 
 .metodo-pago__texto small { color: var(--pa-tinta-tenue); font-size: var(--pa-micro); }
 
-/* ============================== PÁGINAS ERROR ======================== */
+/* PÁGINAS ERROR */
 .error-pagina {
     display: grid;
     place-items: center;
@@ -2076,7 +2072,7 @@ table.tabla td strong { color: var(--pa-tinta); }
     -webkit-text-stroke: 2px var(--pa-verde-500);
 }
 
-/* ================================= PIE =============================== */
+/* PIE */
 .pie {
     margin-top: clamp(2rem, 4vw, 3rem);
     background: var(--pa-verde-900);
@@ -2158,7 +2154,7 @@ table.tabla td strong { color: var(--pa-tinta); }
 
 .pie__copia p { margin: 0; color: inherit; font-size: inherit; }
 
-/* ================================ MOTION ============================= */
+/* MOTION */
 .revelar {
     opacity: 0;
     transform: translateY(14px);
@@ -2170,7 +2166,7 @@ table.tabla td strong { color: var(--pa-tinta); }
     transform: none;
 }
 
-/* ============================== RESPONSIVE =========================== */
+/* RESPONSIVE */
 @media (max-width: 1080px) {
     .hero__grid { grid-template-columns: 1fr; align-items: start; }
     .hero__panel { max-width: 460px; }
@@ -2226,7 +2222,7 @@ table.tabla td strong { color: var(--pa-tinta); }
     .error-codigo { -webkit-text-stroke-width: 1.5px; }
 }
 
-/* ============================= ACCESIBILIDAD ========================= */
+/* ACCESIBILIDAD */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *,
@@ -2250,7 +2246,7 @@ table.tabla td strong { color: var(--pa-tinta); }
     body { background: #fff; color: #000; }
 }
 
-/* ============================== DASHBOARDS ============================== */
+/* DASHBOARDS */
 .panel-cabecera {
     display: flex;
     align-items: flex-end;
