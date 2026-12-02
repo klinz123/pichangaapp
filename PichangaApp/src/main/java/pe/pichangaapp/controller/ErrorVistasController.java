@@ -8,11 +8,10 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-/**
- * Sustituye al BasicErrorController de Spring Boot para servir las vistas
- * propias de error. Al implementar ErrorController, la autoconfiguracion
- * retira su controlador y se evita un mapeo ambiguo sobre /error.
- */
+/* Sustituye al BasicErrorController de Spring Boot para servir vistas propias
+   de error. Al implementar ErrorController, la autoconfiguración retira su
+   controlador y se evita un mapeo ambiguo sobre /error.
+   */
 @Controller
 public class ErrorVistasController implements ErrorController {
 

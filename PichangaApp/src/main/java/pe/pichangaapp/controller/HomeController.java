@@ -13,10 +13,9 @@ import pe.pichangaapp.service.PichangaService;
 import java.util.Comparator;
 import java.util.List;
 
-/**
- * Pagina de inicio publica: hero, metricas reales del catalogo y una
- * seleccion de canchas y pichangas abiertas.
- */
+/* Página de inicio pública: hero, métricas reales del catálogo y una
+   selección de canchas y pichangas abiertas.
+   */
 @Controller
 @RequiredArgsConstructor
 public class HomeController {

@@ -16,10 +16,10 @@ public interface ReservaService {
 
     List<Reserva> delPropietario(Long propietarioId, LocalDate desde, LocalDate hasta);
 
-    /** Reservas confirmadas o completadas de todo el sistema en un rango de fechas. */
+    /* Reservas confirmadas o completadas en un rango de fechas. */
     List<Reserva> reservasEnRango(LocalDate desde, LocalDate hasta);
 
-    /** Total histórico de reservas registradas. */
+    /* Total de reservas registradas históricamente. */
     long contarTodas();
 
     void cancelarPorJugador(Long reservaId, Long usuarioId);

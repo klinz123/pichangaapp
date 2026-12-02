@@ -18,11 +18,10 @@ import pe.pichangaapp.service.PagoService;
 import pe.pichangaapp.service.ReservaService;
 import pe.pichangaapp.service.exception.ReglaNegocioException;
 
-/**
- * Capa web de pagos.
- * - GET  /pagos/{reservaId}   -> pantalla de seleccion de metodo de pago (Yape, Plin, etc.).
- * - POST /pagos/procesar      -> registra el pago y confirma la reserva.
- */
+/* Capa web de pagos.
+   - GET /pagos/{reservaId} → pantalla de método de pago (Yape, Plin, etc.).
+   - POST /pagos/procesar → registrar pago y confirmar reserva.
+   */
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/pagos")

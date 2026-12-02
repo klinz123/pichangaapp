@@ -1,11 +1,4 @@
 <!DOCTYPE html>
-<!--
-  Layout base de PichangaApp.
-  Patron "layout sin dialecto": cada pagina se declara con
-  th:replace="~{layout/base :: pagina(~{::title}, ~{::main})}".
-  La pagina debe declarar su propio <main id="contenido"> para conservar
-  el destino del enlace "Saltar al contenido".
--->
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       th:fragment="pagina(titulo, contenido)">
@@ -54,9 +47,7 @@
 <script th:src="@{/js/app.js}"></script>
 
 
-<!-- ============================ Barra superior ============================ -->
-<!-- th:remove="all" evita que el fragmento se renderice en su lugar de definición;
-     solo se renderiza donde se usa th:replace="~{layout/base :: barra}" -->
+<!-- Barra superior -->
 <div th:remove="all">
     <header th:fragment="barra" class="barra" data-barra>
         <div class="contenedor barra__interior">
@@ -154,9 +145,7 @@
 </div>
 
 
-<!-- ============================== Pie de pagina ============================== -->
-<!-- th:remove="all" evita que el fragmento se renderice en su lugar de definición;
-     solo se renderiza donde se usa th:replace="~{layout/base :: pie}" -->
+<!-- Pie de página -->
 <div th:remove="all">
     <footer th:fragment="pie" class="pie">
         <div class="contenedor pie__contenido">
@@ -210,17 +199,15 @@
 </div>
 
 
-<!-- ========================= Utilidades de plantilla ========================= -->
+<!-- Utilidades -->
 
-<!-- Importe en soles sin decimales innecesarios: S/ 80 o S/ 95.50 -->
-<!-- th:remove="all" evita que este fragmento se renderice solo en la página -->
+<!-- Precio en soles sin .00 innecesario -->
 <div th:remove="all">
     <span th:fragment="precio(valor)" class="precio"
           th:text="${valor == null} ? 'S/ –' : 'S/ ' + ${#strings.replace(#numbers.formatDecimal(valor, 1, 2, 'POINT'), '.00', '')}">S/ 0</span>
 </div>
 
-<!-- Estrellas de una calificacion 1..5 -->
-<!-- th:remove="all" evita que este fragmento se renderice solo en la página -->
+<!-- Estrellas 1..5 -->
 <div th:remove="all">
     <span th:fragment="estrellas(puntaje)" class="estrellas" role="img"
           th:attr="aria-label='Calificación ' + ${puntaje} + ' de 5'">
@@ -232,9 +219,7 @@
     </span>
 </div>
 
-<!-- Tarjeta de cancha reutilizable. Recibe un CanchaTarjeta ya resuelto.
-     La foto se elige de forma determinista por id para que cada cancha
-     mantenga siempre la misma imagen entre visitas. -->
+<!-- Tarjeta de cancha reutilizable -->
 <div th:remove="all">
     <article th:fragment="tarjetaCancha(tarjeta)" class="cancha-card"
              th:if="${tarjeta != null}">

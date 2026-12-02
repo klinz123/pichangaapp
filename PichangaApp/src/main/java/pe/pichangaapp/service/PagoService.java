@@ -15,9 +15,9 @@ public interface PagoService {
 
     boolean estaPagada(Reserva reserva);
 
-    /** Ingresos netos cobrados al propietario en un rango de fechas. */
+    /* Ingresos netos cobrados al propietario en un rango de fechas. */
     BigDecimal ingresosNetos(Long propietarioId, LocalDate desde, LocalDate hasta);
 
-    /** Ingresos netos cobrados en toda la plataforma en un rango de fechas. */
+    /* Ingresos netos totales de la plataforma en un rango de fechas. */
     BigDecimal ingresosNetosGlobales(LocalDate desde, LocalDate hasta);
 }

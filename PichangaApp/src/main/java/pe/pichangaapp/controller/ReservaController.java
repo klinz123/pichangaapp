@@ -19,12 +19,11 @@ import pe.pichangaapp.service.exception.ReglaNegocioException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-/**
- * Capa web de reservas.
- * - GET  /reservas/nueva/{canchaId}  -> formulario de confirmacion de reserva.
- * - POST /reservas                   -> crea la reserva (estado PENDIENTE) y deriva al pago.
- * - GET  /reservas/mis-reservas      -> listado de reservas del usuario autenticado.
- */
+/* Capa web de reservas.
+   - GET /reservas/nueva/{canchaId} → formulario de reserva.
+   - POST /reservas → crear reserva (pendiente) y derivar al pago.
+   - GET /reservas/mis-reservas → listado del usuario autenticado.
+   */
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/reservas")

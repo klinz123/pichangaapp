@@ -38,14 +38,13 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-/**
- * Administración del sistema (rol ADMIN).
- * - GET  /admin                          → dashboard con métricas globales.
- * - GET  /admin/usuarios                 → listado de usuarios.
- * - GET  /admin/canchas                  → listado de todas las canchas.
- * - POST /admin/canchas/{id}/estado      → activar/desactivar cancha (admin).
- * - POST /admin/usuarios/{id}/estado     → activar/desactivar usuario.
- */
+/* Administración del sistema (rol ADMIN).
+   - GET /admin → dashboard con métricas globales.
+   - GET /admin/usuarios → listado de usuarios.
+   - GET /admin/canchas → listado de canchas.
+   - POST /admin/canchas/{id}/estado → activar/desactivar cancha.
+   - POST /admin/usuarios/{id}/estado → activar/desactivar usuario.
+   */
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/admin")

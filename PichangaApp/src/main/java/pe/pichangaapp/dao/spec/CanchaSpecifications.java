@@ -9,10 +9,7 @@ import pe.pichangaapp.dto.BusquedaForm;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Especificaciones JPA para la busqueda dinamica de canchas (RF04).
- * Evita concatenar SQL y mantiene la consulta tipada y segura.
- */
+/* Filtros dinámicos de búsqueda para canchas. */
 public final class CanchaSpecifications {
 
     private CanchaSpecifications() {

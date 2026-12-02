@@ -19,12 +19,11 @@ import pe.pichangaapp.dto.CalificacionForm;
 
 import java.util.List;
 
-/**
- * Capa web de calificaciones de canchas.
- * - GET  /calificaciones/{reservaId}   → formulario para calificar una reserva completada.
- * - POST /calificaciones               → registrar calificación.
- * - POST /calificaciones/{id}/responder → responder una calificación (propietario).
- */
+/* Capa web de calificaciones de canchas.
+   - GET /calificaciones/{reservaId} → formulario para calificar una reserva.
+   - POST /calificaciones → registrar calificación.
+   - POST /calificaciones/{id}/responder → responder una calificación.
+   */
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/calificaciones")

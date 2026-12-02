@@ -19,10 +19,8 @@ import pe.pichangaapp.service.exception.ReglaNegocioException;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Vistas de autenticacion. El POST de /login lo procesa Spring Security
- * (ver SecurityConfig); aqui solo se sirve el formulario.
- */
+/* Vistas de autenticación. Spring Security procesa el POST de /login;
+   aquí solo se sirve el formulario. */
 @Controller
 @RequiredArgsConstructor
 public class AuthController {

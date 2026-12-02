@@ -10,7 +10,7 @@
     <section class="auth">
         <div class="contenedor auth__grid">
 
-            <!-- Columna de contexto: refuerza la marca sin competir con el formulario -->
+            <!-- Columna lateral -->
             <div class="auth__lateral">
                 <span class="eyebrow">Reserva deportiva online</span>
                 <h1 style="font-size: 2.4rem;">Vuelve a la cancha.</h1>
@@ -39,7 +39,7 @@
                     Ingresa con el correo con el que creaste tu cuenta.
                 </p>
 
-                <!-- Mensajes de estado que llegan por query string -->
+                <!-- Mensajes de estado -->
                 <div class="alerta alerta--error" role="alert" th:if="${param.error != null}">
                     <i class="bi bi-exclamation-octagon-fill" aria-hidden="true"></i>
                     <span>Correo o contraseña incorrectos. Revisa tus datos e inténtalo de nuevo.</span>
@@ -55,7 +55,7 @@
                     <span>Tu sesión expiró porque se abrió en otro dispositivo o estuvo inactiva demasiado tiempo.</span>
                 </div>
 
-                <!-- Si el layout ya muestra el flash mensajeExito, no se duplica aquí -->
+                <!-- Evitar duplicado si ya hay flash de éxito -->
                 <div class="alerta alerta--exito" role="status" data-auto-cierre
                      th:if="${param.registrado != null and mensajeExito == null}">
                     <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
